@@ -1,4 +1,7 @@
-# Rover Telemetry Anomaly Detection
+# Rover Fault Detection
+
+Unsupervised anomaly detection on rover telemetry.
+
 
 Detect drivetrain, power, sensor and bus faults in four-wheel rover telemetry
 using models fitted on **healthy driving only** — no labelled failures required
@@ -8,7 +11,7 @@ rover and not a fault database.
 Six fault modes, four detectors, and an evaluation that reports **how fast**
 each fault is caught rather than only whether it is caught at all.
 
-[![CI](https://github.com/Ashok-Kumar17/rover-telemetry-anomaly/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashok-Kumar17/rover-telemetry-anomaly/actions/workflows/ci.yml)
+[![CI](https://github.com/Ashok-Kumar17/rover-fault-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/Ashok-Kumar17/rover-fault-detection/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -170,19 +173,29 @@ has to key off spread, never level.
 
 ## Quick start
 
-```bash
-git clone https://github.com/Ashok-Kumar17/rover-telemetry-anomaly.git
-cd rover-telemetry-anomaly
+Needs Python 3.10 to 3.13 (no GPU, no API keys, no data download: the simulator generates everything).
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/Ashok-Kumar17/rover-fault-detection.git
+cd rover-fault-detection
+python -m venv venv
+venv\Scripts\activate
 pip install -e ".[dev]"
-
-# Reproduce the table above (~30 s)
-python -m rtad evaluate --out results --figures
-
-# Generate a labelled telemetry log
-python -m rtad simulate --minutes 10 --out data/telemetry.csv
-
-pytest
 ```
+
+**Linux / macOS**: the same, with `python3 -m venv venv` and `source venv/bin/activate`.
+
+Then:
+
+| Step | Command | What you should see |
+|---|---|---|
+| 1. Run the tests | `pytest` | `96 passed` |
+| 2. Simulate a labelled log | `python -m rtad simulate --minutes 10 --out data/telemetry.csv` | the injected faults with start/end times, e.g. `encoder_dropout 87.9s -> 97.4s wheel=fr` |
+| 3. Reproduce the results table | `python -m rtad evaluate --out results --figures` | the detector table and per-fault recall above, in about 30 s; PNG charts in `results/` |
+
+`python -m rtad --help` lists every option (minutes of training data, false-alarm budget, seed).
 
 ### As a library
 

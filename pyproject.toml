@@ -31,7 +31,7 @@ dev = ["pytest>=7.4", "ruff>=0.5"]
 rtad = "rtad.cli:main"
 
 [project.urls]
-Repository = "https://github.com/Ashok-Kumar17/rover-telemetry-anomaly"
+Repository = "https://github.com/Ashok-Kumar17/rover-fault-detection"
 
 [tool.setuptools.packages.find]
 where = ["src"]
