@@ -182,7 +182,7 @@ git clone https://github.com/Ashok-Kumar17/rover-fault-detection.git
 cd rover-fault-detection
 python -m venv venv
 venv\Scripts\activate
-pip install -e ".[dev]"
+python -m pip install -e ".[dev]"
 ```
 
 **Linux / macOS**: the same, with `python3 -m venv venv` and `source venv/bin/activate`.
